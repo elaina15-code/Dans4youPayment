@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dans4you - Payment Gateway</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff3c3c 0%, #d70000 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            margin: 20px 0;
+        }
+        
+        header {
+            background: #d70000;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .payment-container {
+            padding: 25px;
+        }
+        
+        .section-title {
+            color: #d70000;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffeded;
+            text-align: center;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-option {
+            text-align: center;
+            margin: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 130px;
+        }
+        
+        .payment-option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .payment-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(215, 0, 0, 0.2);
+            padding: 5px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .payment-logo img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .dana { color: #d70000; }
+        .ovo { color: #4e2a7e; }
+        .gopay { color: #00aae5; }
+        
+        .payment-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .payment-number {
+            font-size: 0.9rem;
+            background: #f9f9f9;
+            padding: 8px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-family: monospace;
+            border: 1px solid #eee;
+            color: #555;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #d70000;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(215, 0, 0, 0.2);
+        }
+        
+        .btn-pay {
+            background-color: #d70000;
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(215, 0, 0, 0.2);
+        }
+        
+        .btn-pay:hover {
+            background-color: #b50000;
+            box-shadow: 0 6px 8px rgba(215, 0, 0, 0.3);
+        }
+        
+        .selected {
+            border: 2px solid #d70000;
+            border-radius: 12px;
+            padding: 8px;
+        }
+        
+        .instructions {
+            background: #fff4f4;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+            border-left: 4px solid #d70000;
+        }
+        
+        .instructions h3 {
+            color: #d70000;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 600px) {
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-option {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+        }
+        
+        .payment-icon {
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">DANS4YOU</div>
+            <p class="tagline">Payment Gateway - Pembayaran Mudah & Cepat</p>
+        </header>
+        
+        <div class="payment-container">
+            <h2 class="section-title">Metode Pembayaran</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-option" onclick="selectPayment('dana')">
+                    <div class="payment-logo">
+                        <i class="payment-icon dana fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="payment-name dana">DANA</div>
+                    <div class="payment-number">0881011892305</div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('ovo')">
+                    <div class="payment-logo">
+                        <i class="payment-icon ovo fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="payment-name ovo">OVO</div>
+                    <div class="payment-number">083872735426</div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('gopay')">
+                    <div class="payment-logo">
+                        <i class="payment-icon gopay fas fa-wallet"></i>
+                    </div>
+                    <div class="payment-name gopay">GOPAY</div>
+                    <div class="payment-number">083872735426</div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Form Pembayaran</h2>
+            
+            <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" placeholder="Masukkan nama lengkap">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" placeholder="Masukkan alamat email">
+            </div>
+            
+            <div class="form-group">
+                <label for="amount">Jumlah Pembayaran</label>
+                <input type="number" id="amount" placeholder="Masukkan jumlah pembayaran">
+            </div>
+            
+            <button class="btn-pay" onclick="processPayment()">Proses Pembayaran</button>
+            
+            <div class="instructions">
+                <h3>Instruksi Pembayaran</h3>
+                <ol>
+                    <li>Pilih metode pembayaran yang diinginkan</li>
+                    <li>Transfer ke nomor yang tertera di metode pembayaran pilihan Anda</li>
+                    <li>Isi form pembayaran dengan data yang valid</li>
+                    <li>Klik tombol "Proses Pembayaran"</li>
+                    <li>Screenshot bukti transfer dan kirim ke admin</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Dans4you - All Rights Reserved</p>
+    </footer>
+
+    <script>
+        let selectedPayment = '';
+        
+        function selectPayment(payment) {
+            selectedPayment = payment;
+            
+            // Remove selected class from all options
+            const options = document.querySelectorAll('.payment-option');
+            options.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to the clicked option
+            event.currentTarget.classList.add('selected');
+            
+            // Change button text based on selection
+            const payButton = document.querySelector('.btn-pay');
+            payButton.textContent = `Bayar dengan ${payment.toUpperCase()}`;
+        }
+        
+        function processPayment() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const amount = document.getElementById('amount').value;
+            
+            if (!selectedPayment) {
+                alert('Silakan pilih metode pembayaran terlebih dahulu!');
+                return;
+            }
+            
+            if (!name || !email || !amount) {
+                alert('Harap isi semua field dengan data yang valid!');
+                return;
+            }
+            
+            alert(`Terima kasih ${name}! Pembayaran sebesar Rp ${amount} melalui ${selectedPayment.toUpperCase()} sedang diproses.`);
+            
+            // Reset form
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('amount').value = '';
+            
+            const options = document.querySelectorAll('.payment-option');
+            options.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            selectedPayment = '';
+            document.querySelector('.btn-pay').textContent = 'Proses Pembayaran';
+        }
+    </script>
+</body>
+</html>
